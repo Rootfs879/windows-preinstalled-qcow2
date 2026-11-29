@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Windows QCOW2 Images</title>
+
+<style>
+:root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #202733;
+    --muted: #707987;
+    --border: #e2e6eb;
+    --accent: #2864b4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    max-width: 1050px;
+    margin: auto;
+    padding: 17px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.nav a {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    max-width: 850px;
+    margin: 65px auto;
+    padding: 0 22px;
+}
+
+.intro {
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.intro p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 27px;
+}
+
+.section h2 {
+    font-size: 19px;
+    margin: 0 0 5px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 24px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid #cbd1da;
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: 2px solid #a8c7ed;
+    border-color: var(--accent);
+}
+
+.release-info {
+    margin-top: 17px;
+    padding: 14px;
+    background: #f7f8fa;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.release-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.release-info span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    height: 45px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 5px;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e4e91;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#status {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 13px 0 0;
+}
+
+.about {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.about h2 {
+    font-size: 17px;
+}
+
+.about p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    background: white;
+    padding: 22px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 42px auto;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="nav">
+        <div class="brand">Windows QCOW2</div>
+
+        <a href="https://github.com/Rootfs879/windows-preinstalled-qcow2"
+           target="_blank" rel="noopener">
+            GitHub Repository ↗
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div class="eyebrow">Open-source project</div>
+
+        <h1>Windows QCOW2 Images</h1>
+
+        <p>
+            Pre-installed Windows disk images for QEMU and KVM.
+            Select a version below to view its release and
+            download information.
+        </p>
+    </section>
+
+    <section class="section">
+
+        <h2>Available releases</h2>
+
+        <p class="description">
+            Select the Windows version you want to download.
+        </p>
+
+        <label for="versions">Windows version</label>
+
+        <select id="versions" disabled>
+            <option>Loading releases...</option>
+        </select>
+
+        <div class="release-info">
+            <strong id="release-name">Loading...</strong>
+            <span id="release-date">Please wait</span>
+        </div>
+
+        <button id="download" disabled>
+            View release
+        </button>
+
+        <p id="status">Connecting to GitHub...</p>
+
+    </section>
+
+    <section class="about">
+        <h2>About this project</h2>
+
+        <p>
+            This project provides pre-installed Windows
+            images in QCOW2 format for virtualization.
+            All releases and downloads are hosted on GitHub.
+        </p>
+
+        <p>
+            Source code and release history:
+            <a href="https://github.com/Rootfs879/windows-preinstalled-qcow2"
+               target="_blank" rel="noopener">
+                View repository
+            </a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Windows QCOW2 Images · Powered by GitHub Releases
+</footer>
+
+<script>
+const API =
+"https://api.github.com/repos/Rootfs879/windows-preinstalled-qcow2/releases?per_page=100";
+
+const versions = document.getElementById("versions");
+const download = document.getElementById("download");
+const status = document.getElementById("status");
+const releaseName = document.getElementById("release-name");
+const releaseDate = document.getElementById("release-date");
+
+let releases = [];
+
+function updateRelease() {
+    const release = releases[versions.value];
+
+    if (!release) return;
+
+    releaseName.textContent =
+        release.name || release.tag_name;
+
+    releaseDate.textContent =
+        "Published: " +
+        (release.published_at
+            ? new Date(release.published_at).toLocaleDateString()
+            : "Date unavailable");
+}
+
+async function loadReleases() {
+    try {
+        const response = await fetch(API);
+
+        if (!response.ok) {
+            throw new Error("GitHub API error: " + response.status);
+        }
+
+        releases = await response.json();
+
+        if (!Array.isArray(releases) || releases.length === 0) {
+            throw new Error("No releases available.");
+        }
+
+        versions.innerHTML = "";
+
+        releases.forEach((release, index) => {
+            const option = document.createElement("option");
+
+            option.value = index;
+            option.textContent =
+                release.name || release.tag_name;
+
+            versions.appendChild(option);
+        });
+
+        versions.disabled = false;
+        download.disabled = false;
+
+        updateRelease();
+
+        status.textContent =
+            releases.length + " releases loaded successfully.";
+
+    } catch (error) {
+        versions.innerHTML =
+            "<option>Unable to load releases</option>";
+
+        releaseName.textContent = "Unavailable";
+        releaseDate.textContent = "Please try again later.";
+        status.textContent = error.message;
+    }
+}
+
+versions.addEventListener("change", updateRelease);
+
+download.addEventListener("click", () => {
+    const release = releases[versions.value];
+
+    if (release && release.html_url) {
+        window.location.href = release.html_url;
+    }
+});
+
+loadReleases();
+</script>
+
+</body>
+  </html>
+  
