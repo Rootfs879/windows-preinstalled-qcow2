@@ -1,194 +1,398 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="description" content="Download pre-installed Windows QCOW2 disk images for QEMU and KVM.">
 <title>Windows QCOW2 Images</title>
 
 <style>
 :root {
-    --bg: #f7f8fa;
-    --surface: #ffffff;
-    --text: #202733;
-    --muted: #707987;
-    --border: #e2e6eb;
-    --accent: #2864b4;
+    color-scheme: dark;
+    --bg: #090d14;
+    --surface: rgba(17, 24, 39, 0.86);
+    --surface-solid: #111827;
+    --surface-hover: #172033;
+    --text: #f8fafc;
+    --muted: #98a4b8;
+    --border: rgba(148, 163, 184, 0.16);
+    --accent: #60a5fa;
+    --accent-strong: #3b82f6;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --success: #6ee7b7;
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    min-height: 100vh;
     margin: 0;
-    background: var(--bg);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12), transparent 28rem),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.08), transparent 24rem),
+        var(--bg);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.6;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
 header {
-    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
     border-bottom: 1px solid var(--border);
+    background: rgba(9, 13, 20, 0.82);
+    backdrop-filter: blur(16px);
 }
 
 .nav {
-    max-width: 1050px;
+    max-width: 1120px;
+    height: 72px;
     margin: auto;
-    padding: 17px 22px;
+    padding: 0 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .brand {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.25px;
 }
 
-.nav a {
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     color: var(--muted);
     font-size: 14px;
+    font-weight: 700;
     text-decoration: none;
+    transition: 180ms ease;
 }
 
-.nav a:hover {
-    color: var(--accent);
+.nav-link:hover {
+    color: var(--text);
 }
 
 main {
-    max-width: 850px;
-    margin: 65px auto;
-    padding: 0 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 84px 24px 96px;
 }
 
-.intro {
-    margin-bottom: 38px;
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    gap: 64px;
+    align-items: end;
+    margin-bottom: 44px;
 }
 
 .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
     color: var(--accent);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.6px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 14px rgba(110, 231, 183, 0.7);
 }
 
 h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -4.5px;
+}
+
+.hero-copy {
+    max-width: 590px;
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+.hero-stat {
+    border-left: 1px solid var(--border);
+    padding: 10px 0 10px 30px;
+}
+
+.hero-stat strong {
+    display: block;
     font-size: 36px;
-    letter-spacing: -1.3px;
-    line-height: 1.2;
-    margin: 12px 0;
+    line-height: 1;
+    letter-spacing: -2px;
 }
 
-.intro p {
-    max-width: 600px;
+.hero-stat span {
+    display: block;
+    margin-top: 10px;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 13px;
 }
 
-.section {
-    background: var(--surface);
+.download-panel {
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 27px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(20px);
 }
 
-.section h2 {
-    font-size: 19px;
-    margin: 0 0 5px;
+.download-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.55), transparent);
 }
 
-.description {
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 10px;
     color: var(--muted);
-    font-size: 14px;
-    margin: 0 0 24px;
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+.status-pill.loaded .status-dot {
+    background: var(--success);
+    box-shadow: 0 0 10px rgba(110, 231, 183, 0.55);
+}
+
+.status-pill.error .status-dot {
+    background: #fb7185;
+}
+
+.panel-body {
+    padding: 28px;
 }
 
 label {
     display: block;
+    margin-bottom: 9px;
+    color: #dbe6f7;
     font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.select-wrap {
+    position: relative;
 }
 
 select {
     width: 100%;
-    height: 46px;
-    padding: 0 12px;
-    border: 1px solid #cbd1da;
-    border-radius: 5px;
-    background: white;
+    height: 52px;
+    appearance: none;
+    border: 1px solid #2a374c;
+    border-radius: 10px;
+    outline: none;
+    background: #0d1420;
     color: var(--text);
+    padding: 0 48px 0 14px;
+    font: inherit;
     font-size: 14px;
     cursor: pointer;
+    transition: 180ms ease;
+}
+
+select:hover {
+    border-color: #40516b;
 }
 
 select:focus {
-    outline: 2px solid #a8c7ed;
     border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
 }
 
 .release-info {
-    margin-top: 17px;
-    padding: 14px;
-    background: #f7f8fa;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    margin-top: 14px;
+    min-height: 94px;
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.018);
+    padding: 16px 18px;
 }
 
-.release-info strong {
+.release-main {
+    min-width: 0;
+}
+
+.release-main strong {
     display: block;
-    font-size: 14px;
+    overflow: hidden;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.release-info span {
+.release-main span {
+    display: block;
+    margin-top: 4px;
     color: var(--muted);
     font-size: 12px;
+}
+
+.format-badge {
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 7px 9px;
+    font-size: 11px;
+    font-weight: 800;
 }
 
 button {
     width: 100%;
-    height: 45px;
-    margin-top: 18px;
-    border: none;
-    border-radius: 5px;
-    background: var(--accent);
+    height: 52px;
+    margin-top: 14px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 10px;
+    background: var(--accent-strong);
     color: white;
+    font: inherit;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.16);
+    transition: 180ms ease;
 }
 
-button:hover {
-    background: #1e4e91;
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #4a91f7;
+    box-shadow: 0 13px 34px rgba(59, 130, 246, 0.24);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 button:disabled {
-    opacity: .5;
+    border-color: var(--border);
+    background: #1d2635;
+    color: #718096;
+    box-shadow: none;
     cursor: not-allowed;
 }
 
 #status {
+    min-height: 18px;
+    margin: 12px 0 0;
     color: var(--muted);
     font-size: 12px;
-    margin: 13px 0 0;
 }
 
 .about {
-    margin-top: 35px;
-    padding-top: 25px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 30px;
+    margin-top: 56px;
+    padding: 30px 0 0;
     border-top: 1px solid var(--border);
 }
 
 .about h2 {
-    font-size: 17px;
+    margin: 0;
+    color: #dbe6f7;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
 }
 
 .about p {
+    max-width: 720px;
+    margin: 0;
     color: var(--muted);
     font-size: 14px;
 }
@@ -198,26 +402,82 @@ button:disabled {
     text-decoration: none;
 }
 
+.about a:hover {
+    text-decoration: underline;
+}
+
 footer {
     border-top: 1px solid var(--border);
-    background: white;
-    padding: 22px;
-    color: var(--muted);
+    background: rgba(9, 13, 20, 0.72);
+    padding: 24px;
+    color: #748198;
     font-size: 12px;
     text-align: center;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     main {
-        margin: 42px auto;
+        padding-top: 56px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
     }
 
     h1 {
-        font-size: 29px;
+        font-size: clamp(42px, 14vw, 64px);
+        letter-spacing: -3px;
     }
 
-    .section {
-        padding: 20px;
+    .hero-copy {
+        font-size: 16px;
+    }
+
+    .hero-stat {
+        display: none;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 460px) {
+    .nav {
+        padding: 0 16px;
+    }
+
+    main {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .nav-link span {
+        display: none;
+    }
+
+    .panel-header,
+    .panel-body {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .status-pill {
+        padding: 5px 8px;
+    }
+
+    .release-info {
+        grid-template-columns: 1fr;
+    }
+
+    .format-badge {
+        justify-self: start;
     }
 }
 </style>
@@ -226,75 +486,89 @@ footer {
 <body>
 
 <header>
-    <nav class="nav">
-        <div class="brand">Windows QCOW2</div>
+    <nav class="nav" aria-label="Main navigation">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">▦</span>
+            <span>Windows QCOW2</span>
+        </div>
 
-        <a href="https://github.com/Rootfs879/windows-preinstalled-qcow2"
-           target="_blank" rel="noopener">
-            GitHub Repository ↗
+        <a class="nav-link"
+           href="https://github.com/Rootfs879/windows-preinstalled-qcow2"
+           target="_blank"
+           rel="noopener">
+            <span>GitHub Repository</span>
+            <b aria-hidden="true">↗</b>
         </a>
     </nav>
 </header>
 
 <main>
-
-    <section class="intro">
-        <div class="eyebrow">Open-source project</div>
-
-        <h1>Windows QCOW2 Images</h1>
-
-        <p>
-            Pre-installed Windows disk images for QEMU and KVM.
-            Select a version below to view its release and
-            download information.
-        </p>
-    </section>
-
-    <section class="section">
-
-        <h2>Available releases</h2>
-
-        <p class="description">
-            Select the Windows version you want to download.
-        </p>
-
-        <label for="versions">Windows version</label>
-
-        <select id="versions" disabled>
-            <option>Loading releases...</option>
-        </select>
-
-        <div class="release-info">
-            <strong id="release-name">Loading...</strong>
-            <span id="release-date">Please wait</span>
+    <section class="hero">
+        <div>
+            <div class="eyebrow">Open-source project</div>
+            <h1>Windows QCOW2 Images</h1>
+            <p class="hero-copy">
+                Ready-to-use Windows disk images for QEMU and KVM.
+                Choose a release to view available downloads and details.
+            </p>
         </div>
 
-        <button id="download" disabled>
-            View release
-        </button>
+        <div class="hero-stat" aria-label="Release format">
+            <strong>QCOW2</strong>
+            <span>Pre-installed virtual disk format</span>
+        </div>
+    </section>
 
-        <p id="status">Connecting to GitHub...</p>
+    <section class="download-panel" aria-labelledby="available-releases">
+        <div class="panel-header">
+            <h2 id="available-releases">Available releases</h2>
+            <div class="status-pill" id="status-pill">
+                <span class="status-dot"></span>
+                <span id="status-pill-text">Loading</span>
+            </div>
+        </div>
 
+        <div class="panel-body">
+            <label for="versions">Windows version</label>
+
+            <div class="select-wrap">
+                <select id="versions" disabled>
+                    <option>Loading releases...</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">⌄</span>
+            </div>
+
+            <div class="release-info">
+                <div class="release-main">
+                    <strong id="release-name">Loading...</strong>
+                    <span id="release-date">Please wait</span>
+                </div>
+                <span class="format-badge">QCOW2</span>
+            </div>
+
+            <button id="download" disabled>
+                View release on GitHub
+            </button>
+
+            <p id="status" role="status" aria-live="polite">
+                Connecting to GitHub...
+            </p>
+        </div>
     </section>
 
     <section class="about">
-        <h2>About this project</h2>
-
+        <h2>About</h2>
         <p>
-            This project provides pre-installed Windows
-            images in QCOW2 format for virtualization.
-            All releases and downloads are hosted on GitHub.
-        </p>
-
-        <p>
-            Source code and release history:
+            This project provides pre-installed Windows images in QCOW2 format
+            for virtualization. All releases and downloads are hosted on GitHub.
+            <br>
             <a href="https://github.com/Rootfs879/windows-preinstalled-qcow2"
-               target="_blank" rel="noopener">
-                View repository
+               target="_blank"
+               rel="noopener">
+                View source and release history ↗
             </a>
         </p>
     </section>
-
 </main>
 
 <footer>
@@ -303,29 +577,40 @@ footer {
 
 <script>
 const API =
-"https://api.github.com/repos/Rootfs879/windows-preinstalled-qcow2/releases?per_page=100";
+    "https://api.github.com/repos/Rootfs879/windows-preinstalled-qcow2/releases?per_page=100";
 
 const versions = document.getElementById("versions");
 const download = document.getElementById("download");
 const status = document.getElementById("status");
 const releaseName = document.getElementById("release-name");
 const releaseDate = document.getElementById("release-date");
+const statusPill = document.getElementById("status-pill");
+const statusPillText = document.getElementById("status-pill-text");
 
 let releases = [];
+
+function setStatus(type, text) {
+    statusPill.className = "status-pill" + (type ? " " + type : "");
+    statusPillText.textContent = text;
+}
 
 function updateRelease() {
     const release = releases[versions.value];
 
     if (!release) return;
 
-    releaseName.textContent =
-        release.name || release.tag_name;
+    releaseName.textContent = release.name || release.tag_name;
+    releaseName.title = release.name || release.tag_name;
 
     releaseDate.textContent =
-        "Published: " +
+        "Published " +
         (release.published_at
-            ? new Date(release.published_at).toLocaleDateString()
-            : "Date unavailable");
+            ? new Date(release.published_at).toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            })
+            : "date unavailable");
 }
 
 async function loadReleases() {
@@ -346,11 +631,8 @@ async function loadReleases() {
 
         releases.forEach((release, index) => {
             const option = document.createElement("option");
-
             option.value = index;
-            option.textContent =
-                release.name || release.tag_name;
-
+            option.textContent = release.name || release.tag_name;
             versions.appendChild(option);
         });
 
@@ -359,8 +641,11 @@ async function loadReleases() {
 
         updateRelease();
 
+        setStatus("loaded", "Online");
         status.textContent =
-            releases.length + " releases loaded successfully.";
+            releases.length + " release" +
+            (releases.length === 1 ? "" : "s") +
+            " loaded successfully.";
 
     } catch (error) {
         versions.innerHTML =
@@ -369,6 +654,8 @@ async function loadReleases() {
         releaseName.textContent = "Unavailable";
         releaseDate.textContent = "Please try again later.";
         status.textContent = error.message;
+
+        setStatus("error", "Offline");
     }
 }
 
@@ -386,5 +673,4 @@ loadReleases();
 </script>
 
 </body>
-  </html>
-  
+    </html>
