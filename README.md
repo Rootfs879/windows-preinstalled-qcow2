@@ -40,6 +40,7 @@
 | Windows | Whistler Build 2542 |
 | Windows NT | 4.0 Service Pack 6a |
 | Windows | Tiny10 2303 (64-bit) |
+| FreeBSD | 15.2 (64-bit) |
 
 > Availability and exact builds may vary by release. Check the [releases page](https://github.com/Rootfs879/windows-preinstalled-qcow2/releases) for the latest downloads.
 
