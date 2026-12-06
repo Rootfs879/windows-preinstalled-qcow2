@@ -1,0 +1,171 @@
+name: QEMU ARM Runner
+
+on:
+  workflow_dispatch: 
+    inputs:
+      inst_qemu_x64:
+        type: boolean
+        description: 'Install QEMU x86_64'
+        default: true
+      inst_qemu_ppc:
+        type: boolean
+        description: 'Install QEMU PPC (PowerPC)'
+        default: false
+      inst_qemu_arm:
+        type: boolean
+        description: 'Install QEMU ARM'
+        default: false
+      inst_xfce:
+        type: boolean
+        description: 'Install XFCE'
+        default: false
+      inst_vnc:
+        type: boolean
+        description: 'Install VNC Server'
+        default: true
+      inst_vm_man:
+        type: boolean
+        description: 'Install Virt-Manager'
+        default: true
+      cl_rs:
+        type: boolean
+        description: 'Cleanup Runner'
+
+jobs:
+  debug-runner:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Connect to Tailnet
+        uses: tailscale/github-action@v2
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+
+      - name: Install and configure OpenSSH
+        env:
+          RUNNER_SSH_PUBLIC_KEY: ${{ vars.RUNNER_SSH_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$RUNNER_SSH_PUBLIC_KEY"
+
+          sudo apt-get update
+          sudo apt-get install -y openssh-server
+
+          runner_user="$(whoami)"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$RUNNER_SSH_PUBLIC_KEY" > "$HOME/.ssh/authorized_keys"
+          chmod 600 "$HOME/.ssh/authorized_keys"
+          sudo chown -R "$runner_user:$runner_user" "$HOME/.ssh"
+
+          printf 'PubkeyAuthentication yes\nPasswordAuthentication no\nPermitRootLogin yes\nAllowUsers %s\n' \
+            "$runner_user" | sudo tee /etc/ssh/sshd_config.d/99-runner.conf
+          sudo sshd -t
+          sudo systemctl enable --now ssh
+
+          echo "RUNNER_USER=$runner_user" >> "$GITHUB_ENV"
+
+      - name: Add user runner to KVM group
+        run: |
+          sudo usermod -aG kvm runner
+
+      - name: Cleanup Runner Space Aggressively
+        if: ${{ inputs.cl_rs }}
+        run: |
+          echo "=== Disk Space Before Cleaning ==="
+          df -h
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /usr/local/share/boost
+          sudo rm -rf /opt/hostedtoolcache
+          sudo docker image prune --all --force
+          sudo swapoff -a
+          sudo rm -f /swapfile
+          sudo apt-get remove -y --purge \
+            "ghc*" "dotnet*" "llvm*" "clang*" "lldb*" \
+            "php*" "google-chrome-stable" "microsoft-edge-stable" \
+            "firefox" "azure-cli" \
+            "desktop-base" "gnome*" "x11-common"
+          sudo apt-get autoremove -y --purge
+          sudo apt-get clean
+          sudo rm -rf /var/lib/apt/lists/*
+          sudo rm -rf /tmp/* /var/tmp/*
+
+          echo "=== Disk Space After Cleaning ==="
+          df -h
+
+      - name: Updating APT
+        run: |
+          sudo apt update
+      
+      - name: Install QEMU x86_64
+        if: ${{ inputs.inst_qemu_x64 }}
+        run: |
+          sudo apt install qemu-system-x86
+
+      - name: Install Some Tools
+        run: |
+          sudo apt install guestfs-tools genisoimage
+
+      - name: Install QEMU PPC
+        if: ${{ inputs.inst_qemu_ppc }}
+        run: |
+          sudo apt install qemu-system-ppc
+          
+      - name: Install QEMU ARM
+        if: ${{ inputs.inst_qemu_arm }}
+        run: |
+          sudo apt install qemu-system-aarch64
+          
+      - name: Installing QEMU Utility
+        run: |
+          sudo apt install qemu-utils -y
+
+      - name: Install XFCE
+        if: ${{ inputs.inst_xfce }}
+        run: |
+          sudo apt install xfce4 -y
+
+      - name: Install VNC Server
+        if: ${{ inputs.inst_vnc }}
+        run: |
+          sudo apt install tightvncserver
+
+      - name: Install Virt-Manager
+        if: ${{ inputs.inst_vm_man }}
+        run: |
+          sudo apt install virt-manager libvirt-daemon libvirt-daemon-system -y
+          sudo systemctl enable --now libvirtd
+          
+      - name: Create /runner-artifact directory
+        run: |
+          sudo mkdir -p /runner-artifact
+          sudo chmod 777 /runner-artifact
+
+      - name: Turning on NBD module
+        run: |
+          sudo modprobe nbd
+
+      - name: Display Connection Info
+        run: |
+          RUNNER_IP=$(tailscale ip -4)
+          echo "Run this in your terminal: ssh runner@$RUNNER_IP"
+          echo "If you are completed on doing something and want to upload the artifact, run: touch /tmp/continue"
+
+      - name: Hold Execution for SSH
+        run: |
+          while [ ! -f /tmp/continue ]; do
+            sleep 5
+          done
+
+      - name: Upload a Build Artifact
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: artifact
+          path: /runner-artifact/*
+          include-hidden-files: false
+          archive: true
+          
