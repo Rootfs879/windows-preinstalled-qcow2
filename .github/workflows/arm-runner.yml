@@ -62,6 +62,7 @@ jobs:
 
           printf 'PubkeyAuthentication yes\nPasswordAuthentication no\nPermitRootLogin yes\nAllowUsers %s\n' \
             "$runner_user" | sudo tee /etc/ssh/sshd_config.d/99-runner.conf
+          sudo install -d -m 0755 /run/sshd
           sudo sshd -t
           sudo systemctl enable --now ssh
 
