@@ -6,7 +6,7 @@ on:
       inst_qemu_x64:
         type: boolean
         description: 'Install QEMU x86_64'
-        default: true
+        default: false
       inst_qemu_ppc:
         type: boolean
         description: 'Install QEMU PPC (PowerPC)'
@@ -14,7 +14,7 @@ on:
       inst_qemu_arm:
         type: boolean
         description: 'Install QEMU ARM'
-        default: false
+        default: true
       inst_xfce:
         type: boolean
         description: 'Install XFCE'
